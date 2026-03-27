@@ -264,9 +264,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 <div class="toast-container" id="toast-container"></div>
 
 <script>
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // DATA STORE (localStorage-backed)
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 const STORE_KEY = 'bo-manual-data';
 const DEFAULT_DATA = {
   users: [
@@ -279,10 +279,10 @@ const DEFAULT_DATA = {
     { id: 2, name: '営業チーム', description: '営業プロセスのマニュアル群', createdBy: 0 },
   ],
   manuals: [
-    { id: 1, projectId: 1, title: '問い合わせ対応マニュアル', purpose: 'お客様からの問い合わせに対し、迅速かつ丁寧に対応し、顧客満足度を維持・向上させることを、operationPace: '毎日5日、9:00-18:00', responseSpeed: '初回応答：30分以内、解決：24時間以内', taskRoadmap: '<h2>対応フロー</h2><ol><li><strong>問い合わせ受信</strong>:チケットシステムで受付</li><li><strong>分類・優先度判定</strong>:緊急/通常/低優先度に分類</li><li><strong>対応開始</strong>:担当者をアサイン</li><li><strong>解決・クローズ</strong>:解決後にフォローアップ</li></ol><h2>エスカレーション基準</h2><ul><li>2時間以内に解決できない場合 → リーダーへエスカレーション</li><li>クレーム案件 → マネージャーへ即時報告</li></ul>', authority: 'チケットの作成・編集・クローズ権限', createdBy: 0 },
-    { id: 2, projectId: 1, title: 'FAQ管理マニュアル', purpose: 'よくある質問を整理・更新し、自己解決率を向上させることを、operationPace: '毎1回の定期更新', responseSpeed: '新規FAQ追加：3営業日以内', taskRoadmap: '<h2>FAQ作成手順</h2><p>問い合わせデータを分析し、頻出質問を抽出します。</p><ol><li>月次で問い合わせ傾向を分析</li><li>新規FAQドラフトを作成</li><li>レビュー・承認</li><li>公開・周知</li></ol>', authority: 'FAQの作成・編集・公開権限', createdBy: 0 },
-    { id: 3, projectId: 2, title: '新規顧客開拓マニュアル', purpose: '新規顧客を効率的に開拓し、月間目標のリード獲得数を達成することを、operationPace: '毎5日、フルタイム勤労', responseSpeed: 'リード発生から1時間以内に初回コンタクト', taskRoadmap: '<h2>開拓プロセス</h2><ol><li><strong>ターゲットリスト作成</strong></li><li><strong>初回アプローチ</strong>（メール/電話）</li><li><strong>ニーズヒアリング</strong></li><li><strong>提案書作成・送付</strong></li><li><strong>フォローアップ</strong></li></ol>', authority: 'CRMへの顧客情報登録・編集権限', createdBy: 0 },
-    { id: 4, projectId: 2, title: '商談管理マニュアル', purpose: '商談の進捗を正確に管理し、成約率を最大化することを、operationPace: '毎日のCRM更新、週次の商談レビュー', responseSpeed: '商談ステータス変更：即日更新', taskRoadmap: '<h2>商談ステージ管理</h2><ul><li><mark>初回面談</mark> → 課題ヒアリング</li><li><mark>提案</mark> → ソリューション提示</li><li><mark>見積</mark> → 価格提示・交渉</li><li><mark>クロージング</mark> → 契約締結</li></ul>', authority: '商談の作成・編集、見積書の発行権限', createdBy: 0 },
+    { id: 1, projectId: 1, title: '問い合わせ対応マニュアル', purpose: 'お客様からの問い合わせに対し、迅速かつ丁寧に対応し、顧客満足度を維持・向上させること', operationPace: '週5日、9:00-18:00', responseSpeed: '初回応答：30分以内、解決：24時間以内', taskRoadmap: '<h2>対応フロー</h2><ol><li><strong>問い合わせ受信</strong>：チケットシステムで受付</li><li><strong>分類・優先度判定</strong>：緊急/通常/低優先度に分類</li><li><strong>対応開始</strong>：担当者をアサイン</li><li><strong>解決・クローズ</strong>：解決後にフォローアップ</li></ol><h2>エスカレーション基準</h2><ul><li>2時間以内に解決できない場合 → リーダーへエスカレーション</li><li>クレーム案件 → マネージャーへ即時報告</li></ul>', authority: 'チケットの作成・編集・クローズ権限', createdBy: 0 },
+    { id: 2, projectId: 1, title: 'FAQ管理マニュアル', purpose: 'よくある質問を整理・更新し、自己解決率を向上させること', operationPace: '週1回の定期更新', responseSpeed: '新規FAQ追加：3営業日以内', taskRoadmap: '<h2>FAQ作成手順</h2><p>問い合わせデータを分析し、须出質問を抽出します。</p><ol><li>月次で問い合わせ傾向を分析</li><li>新規FAQドラフトを作成</li><li>レビュー・承認</li><li>公開・周知</li></ol>', authority: 'FAQの作成・編集・公開権限', createdBy: 0 },
+    { id: 3, projectId: 2, title: '新規顧客開拓マニュアル', purpose: '新規顧客を効率的に開拓し、月間目標のリード獲得数を達成すること', operationPace: '週5日、フルタイム稼働', responseSpeed: 'リード発生から1時間以内に初回コンタクト', taskRoadmap: '<h2>開拓プロセス</h2><ol><li><strong>ターゲットリスト作成</strong></li><li><strong>初回アプローチ</strong>（メール/電話）</li><li><strong>ニーズヒアリング</strong></li><li><strong>提案書作成・送付</strong></li><li><strong>フォローアップ</strong></li></ol>', authority: 'CRMへの顧客情報登録・編集権限', createdBy: 0 },
+    { id: 4, projectId: 2, title: '商談管理マニュアル', purpose: '商談の進捗を正確に管理し、成約率を最大化すること', operationPace: '毎日のCRM更新、週次の商談レビュー', responseSpeed: '商談ステータス変更：即日更新', taskRoadmap: '<h2>商談ステージ管理</h2><ul><li><mark>初回面談</mark> → 課題ヒアリング</li><li><mark>提案</mark> → ソリューション提示</li><li><mark>見積</mark> → 価格提示・交渉</li><li><mark>クロージング</mark> → 契約締結</li></ul>', authority: '商談の作成・編集、見積書の発行権限', createdBy: 0 },
   ],
   assignees: [
     { manualId: 1, userId: 1 },
@@ -306,9 +306,9 @@ try {
 
 function saveData() { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
 
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // TOAST
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 function toast(msg) {
   const el = document.createElement('div');
   el.className = 'toast';
@@ -317,9 +317,9 @@ function toast(msg) {
   setTimeout(() => el.remove(), 3000);
 }
 
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // NAVIGATION
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 let currentPage = 'home';
 let pageParams = {};
 
@@ -344,9 +344,9 @@ function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
 }
 
-// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // SVG ICONS (inline helpers)
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 const icons = {
   target: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
   clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
@@ -365,9 +365,9 @@ const icons = {
   external: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
 };
 
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // USER COLORS
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 const USER_COLORS = [
   { bg: '#3b82f6', light: '#dbeafe', text: '#1e40af' },
   { bg: '#8b5cf6', light: '#ede9fe', text: '#5b21b6' },
@@ -379,9 +379,9 @@ const USER_COLORS = [
   { bg: '#6366f1', light: '#e0e7ff', text: '#3730a3' },
 ];
 
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // HELPER FUNCTIONS
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 function getProject(id) { return data.projects.find(p => p.id === id); }
 function getManual(id) { return data.manuals.find(m => m.id === id); }
 function getUser(id) { return data.users.find(u => u.id === id); }
@@ -411,9 +411,9 @@ function getFullMap() {
   }));
 }
 
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // MODAL HELPER
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 function showModal(title, bodyHtml, actions) {
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
@@ -432,9 +432,9 @@ function showModal(title, bodyHtml, actions) {
   return overlay;
 }
 
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 // RENDER
-// ────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────
 function render() {
   const main = document.getElementById('main-area');
   switch (currentPage) {
@@ -649,7 +649,7 @@ function renderProjectDetail(el) {
       const assignees = getAssigneesForManual(m.id);
       html += `<div class="card" onclick="navigate('manual-detail',{id:${m.id}})" style="cursor:pointer">
         <div class="card-header"><div class="flex items-center gap-2">${icons.book}<span class="card-title">${escapeHtml(m.title)}</span></div></div>
-        <div class="card-body"><div class="purpose-box"><div class="purpose-label">${icons.target} 果たすべき責任(目的)</div><p class="text-sm line-clamp-2">${escapeHtml(m.purpose)}</p></div><div class="mt-2"><span class="badge badge-secondary">${icons.users} ${assignees.length} 責任者</span></div></div>
+        <div class="card-body"><div class="purpose-box"><div class="purpose-label">${icons.target} 果たすべき責任（目的）</div><p class="text-sm line-clamp-2">${escapeHtml(m.purpose)}</p></div><div class="mt-2"><span class="badge badge-secondary">${icons.users} ${assignees.length} 責任h��</span></div></div>
       </div>`;
     });
     html += `</div>`;
@@ -659,22 +659,22 @@ function renderProjectDetail(el) {
 
 // ── MANUAL LIST ──
 function renderManualList(el) {
-  let html = `<div class="page-header"><h1 class="page-title">マニュアル一覧</h1></div>`;
+  let html = `<div class="page-header"><h1 class="page-title">マニュアル一訧</h1></div>`;
   if (data.manuals.length === 0) {
-    html += `<div class="empty">${icons.book}<p>マニュアルがあります</p></div>`;
+    html += `<div class="empty">${icons.book}<p>マニュアルがありません</p></div>`;
   } else {
     data.manuals.forEach(m => {
       const project = getProject(m.projectId);
       const assignees = getAssigneesForManual(m.id);
       html += `<div class="card mb-2" onclick="navigate('manual-detail',{id:${m.id}})" style="cursor:pointer;padding:16px 20px">
-        <div style="display:flex";justify-content:space-between;gap:16px\">
-          <div style=\"flex:1;min-width:0\">
-            <div class=\"flex items-center gap-2 mb-2\">${icons.book}<span style=\"font-weight:500\">${escapeHtml(m.title)}</span></div>
-            <div class=\"purpose-box\"><div class=\"purpose-label\">${icons.target} 目的</div><p class=\"text-sm line-clamp-2\">${escapeHtml(m.purpose)}</p></div>
+        <div style="display:flex;justify-content:space-between;gap:16px">
+          <div style="flex:1;min-width:0">
+            <div class="flex items-center gap-2 mb-2">${icons.book}<span style="font-weight:500">${escapeHtml(m.title)}</span></div>
+            <div class="purpose-box"><div class="purpose-label">${icons.target} 目的</div><p class="text-sm line-clamp-2">${escapeHtml(m.purpose)}</p></div>
           </div>
-          <div style=\"display:flex;flex-direction:column;gap:6px;flex-shrink:0\">
-            <span class=\"badge badge-outline\">${icons.folder} ${escapeHtml(project?.name || '')}</span>
-            <span class=\"badge badge-secondary\">${icons.users} ${assignees.length} 責任者</span>
+          <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+            <span class="badge badge-outline">${icons.folder} ${escapeHtml(project?.name || '')}</span>
+            <span class="badge badge-secondary">${icons.users} ${assignees.length} 責任者</span>
           </div>
         </div>
       </div>`;
@@ -689,42 +689,42 @@ function renderManualDetail(el) {
   if (!manual) { el.innerHTML = '<p>マニュアルが見つかりません</p>'; return; }
   const project = getProject(manual.projectId);
   const assignees = getAssigneesForManual(manual.id);
-  const isHtml = /<[a-z][\\s\\S]*>/i.test(manual.taskRoadmap || '');
+  const isHtml = /<[a-z][\s\S]*>/i.test(manual.taskRoadmap || '');
 
-  let html = `<div class=\"doc-page\">`;
-  html += `<button class=\"back-float\" onclick=\"navigate('project-detail',{id:${manual.projectId}})\">${icons.arrowLeft} 戻る</button>`;
-  html += `<div style=\"position:fixed;top:16px;right:16px;z-index:50;display:flex;gap:8px\">
-    <button class=\"btn btn-outline btn-sm\" onclick=\"navigate('manual-form',{editId:${manual.id}})\">${icons.pencil} 編集</button>
-    <button class=\"btn btn-outline btn-sm\" style=\"color:var(--destructive)\" onclick=\"confirmDeleteManual(${manual.id})\">${icons.trash} 削除</button>
+  let html = `<div class="doc-page">`;
+  html += `<button class="back-float" onclick="navigate('project-detail',{id:${manual.projectId}})">${icons.arrowLeft} 戻る</button>`;
+  html += `<div style="position:fixed;top:16px;right:16px;z-index:50;display:flex;gap:8px">
+    <button class="btn btn-outline btn-sm" onclick="navigate('manual-form',{editId:${manual.id}})">${icons.pencil} 編集</button>
+    <button class="btn btn-outline btn-sm" style="color:var(--destructive)" onclick="confirmDeleteManual(${manual.id})">${icons.trash} 削除</button>
   </div>`;
 
-  html += `<div class=\"doc-layout\">`;
+  html += `<div class="doc-layout">`;
   // TOC
-  html += `<aside class=\"doc-toc\"><div class=\"doc-toc-title\">目次</div><div id=\"toc-links\"></div></aside>`;
+  html += `<aside class="doc-toc"><div class="doc-toc-title">目次</div><div id="toc-links"></div></aside>`;
   // Main
-  html += `<main class=\"doc-main\">`;
-  html += `<h1 class=\"doc-title\">${escapeHtml(manual.title)}</h1>`;
+  html += `<main class="doc-main">`;
+  html += `<h1 class="doc-title">${escapeHtml(manual.title)}</h1>`;
   // Assignees
-  html += `<div class=\"doc-assignees\">`;
+  html += `<div class="doc-assignees">`;
   assignees.forEach(a => {
-    html += `<span class=\"badge badge-secondary\">${escapeHtml(a.user?.name || '不明')} <button onclick=\"removeAssignee(${manual.id},${a.userId})\" style=\"margin-left:4px;opacity:.6\">${icons.x}</button></span>`;
+    html += `<span class="badge badge-secondary">${escapeHtml(a.user?.name || '不明')} <button onclick="removeAssignee(${manual.id},${a.userId})" style="margin-left:4px;opacity:.6">${icons.x}</button></span>`;
   });
-  html += `<button class=\"btn btn-ghost btn-sm\" onclick=\"showAddAssigneeDialog(${manual.id})\">${icons.users} 追加</button></div>`;
+  html += `<button class="btn btn-ghost btn-sm" onclick="showAddAssigneeDialog(${manual.id})">${icons.users} 追加</button></div>`;
 
   // Info card
-  html += `<div class=\"info-card\">`;
-  html += `<div class=\"info-section\"><div class=\"info-section-label\" style=\"color:var(--primary)\">${icons.target} <span style=\"text-transform:uppercase;letter-spacing:.05em\">果たすべき責任(目的)</span></div><p style=\"font-weight:500;white-space:pre-wrap\">${escapeHtml(manual.purpose)}</p></div>`;
-  html += `<div class=\"info-section\"><div class=\"info-section-label\">${icons.shield} <span>権限</span></div><p class=\"text-sm\" style=\"white-space:pre-wrap\">${manual.authority ? escapeHtml(manual.authority) : '<em style=\"color:var(--fg-muted2)\">未設定</em>'}</p></div>`;
-  html += `<div class=\"info-grid\">`;
-  html += `<div><div class=\"info-section-label\" style=\"color:#2563eb\">${icons.clock} <span>稼働ペース</span></div><p class=\"text-sm\">${manual.operationPace ? escapeHtml(manual.operationPace) : '<em style=\"color:var(--fg-muted2)\">未設定</em>'}</p></div>`;
-  html += `<div><div class=\"info-section-label\" style=\"color:#d97706\">${icons.zap} <span>対応スピード</span></div><p class=\"text-sm\">${manual.responseSpeed ? escapeHtml(manual.responseSpeed) : '<em style=\"color:var(--fg-muted2)\">未設定</em>'}</p></div>`;
-  html += `</div>`</div>`;
+  html += `<div class="info-card">`;
+  html += `<div class="info-section"><div class="info-section-label" style="color:var(--primary)">${icons.target} <span style="text-transform:uppercase;letter-spacing:.05em">果たすべき責任（目的）</span></div><p style="font-weight:500;white-space:pre-wrap">${escapeHtml(manual.purpose)}</p></div>`;
+  html += `<div class="info-section"><div class="info-section-label">${icons.shield} <span>権限</span></div><p class="text-sm" style="white-space:pre-wrap">${manual.authority ? escapeHtml(manual.authority) : '<em style="color:var(--fg-muted2)">未設定</em>'}</p></div>`;
+  html += `<div class="info-grid">`;
+  html += `<div><div class="info-section-label" style="color:#2563eb">${icons.clock} <span>稼働ペース</span></div><p class="text-sm">${manual.operationPace ? escapeHtml(manual.operationPace) : '<em style="color:var(--fg-muted2)">未設定</em>'}</p></div>`;
+  html += `<div><div class="info-section-label" style="color:#d97706">${icons.zap} <span>対応スピード</span></div><p class="text-sm">${manual.responseSpeed ? escapeHtml(manual.responseSpeed) : '<em style="color:var(--fg-muted2)">未設定</em>'}</p></div>`;
+  html += `</div></div>`;
 
   // Content
   if (manual.taskRoadmap) {
-    html += `<div class=\"prose\" id=\"manual-content\">${isHtml ? manual.taskRoadmap : `<p style=\"white-space:pre-wrap\">${escapeHtml(manual.taskRoadmap)}</p>`}</div>`;
+    html += `<div class="prose" id="manual-content">${isHtml ? manual.taskRoadmap : `<p style="white-space:pre-wrap">${escapeHtml(manual.taskRoadmap)}</p>`}</div>`;
   } else {
-    html += `<p style=\"color:var(--fg-muted2);font-style:italic\">マニュアル内容が未設定です</p>`;
+    html += `<p style="color:var(--fg-muted2);font-style:italic">マニュアル内容が未設定です</p>`;
   }
   html += `</main></div></div>`;
   el.innerHTML = html;
@@ -751,27 +751,27 @@ function renderManualForm(el) {
   const isEdit = !!pageParams.editId;
   const existing = isEdit ? getManual(pageParams.editId) : null;
 
-  let html = `<button class=\"btn btn-ghost btn-sm mb-4\" onclick=\"${isEdit ? `navigate('manual-detail',{id:${pageParams.editId}})` : `navigate('project-detail',{id:${pageParams.projectId}})`}\">${icons.arrowLeft} 戻る</button>`;
-  html += `<h1 class=\"page-title mb-4\">${isEdit ? 'マニュアル編集' : '新規マニュアル作成'}</h1>`;
-  html += `<div style=\"max-width:800px\">`;
+  let html = `<button class="btn btn-ghost btn-sm mb-4" onclick="${isEdit ? `navigate('manual-detail',{id:${pageParams.editId}})` : `navigate('project-detail',{id:${pageParams.projectId}})`}">${icons.arrowLeft} 戻る</button>`;
+  html += `<h1 class="page-title mb-4">${isEdit ? 'マニュアル編集' : '新規マニュアル作成'}</h1>`;
+  html += `<div style="max-width:800px">`;
 
-  html += `<div class=\"form-group\"><label class=\"label\">タイトル <span style=\"color:var(--destructive)\">*</span></label><input class=\"input\" id=\"f-title\" value=\"${escapeHtml(existing?.title || '')}\" placeholder=\"マニュアルのタイトル\"></div>`;
+  html += `<div class="form-group"><label class="label">タイトル <span style="color:var(--destructive)">*</span></label><input class="input" id="f-title" value="${escapeHtml(existing?.title || '')}" placeholder="マニュアルのタイトル"></div>`;
 
-  html += `<div class=\"card mb-4\" style=\"border:2px solid rgba(37,99,235,.2);background:rgba(37,99,235,.03)\"><div style=\"padding:16px\">
-    <label class=\"label label-icon\" style=\"color:var(--primary);font-weight:600\">${icons.target} 果たすべき責任(目的) <span style=\"color:var(--destructive)\">*</span></label>
-    <textarea class=\"textarea\" id=\"f-purpose\" rows=\"4\" placeholder=\"このマニュアルの果たすべき責任・目的を記述してください\">${escapeHtml(existing?.purpose || '')}</textarea>
+  html += `<div class="card mb-4" style="border:2px solid rgba(37,99,235,.2);background:rgba(37,99,235,.03)"><div style="padding:16px">
+    <label class="label label-icon" style="color:var(--primary);font-weight:600">${icons.target} 果たすべき責任（目的） <span style="color:var(--destructive)">*</span></label>
+    <textarea class="textarea" id="f-purpose" rows="4" placeholder="このマニュアルの果たすべき責任・目的を記述してください">${escapeHtml(existing?.purpose || '')}</textarea>
   </div></div>`;
 
-  html += `<div class=\"form-group\"><label class=\"label label-icon\">${icons.shield} 権限</label><textarea class=\"textarea\" id=\"f-authority\" rows=\"3\" placeholder=\"責任者に付与される権限の範囲\">${escapeHtml(existing?.authority || '')}</textarea></div>`;
+  html += `<div class="form-group"><label class="label label-icon">${icons.shield} 権限</label><textarea class="textarea" id="f-authority" rows="3" placeholder="責任者に付与される権限の節囲">${escapeHtml(existing?.authority || '')}</textarea></div>`;
 
-  html += `<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px\">`;
-  html += `<div><label class=\"label label-icon\">${icons.clock} 稼働ペース</label><textarea class=\"textarea\" id=\"f-pace\" rows=\"3\" placeholder=\"例:毎5日,9:00-18:00\">${escapeHtml(existing?.operationPace || '')}</textarea></div>`;
-  html += `<div><label class=\"label label-icon\">${icons.zap} 対応スピード</label><textarea class=\"textarea\" id=\"f-speed\" rows=\"3\" placeholder=\"例:問い合わせから24時間以内に対応\">${escapeHtml(existing?.responseSpeed || '')}</textarea></div>`;
+  html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">`;
+  html += `<div><label class="label label-icon">${icons.clock} �t働ペース</label><textarea class="textarea" id="f-pace" rows="3" placeholder="例：週5日、9:00-18:00">${escapeHtml(existing?.operationPace || '')}</textarea></div>`;
+  html += `<div><label class="label label-icon">${icons.zap} 対応スピード</label><textarea class="textarea" id="f-speed" rows="3" placeholder="例：問い合わせから24時間以内に対応">${escapeHtml(existing?.responseSpeed || '')}</textarea></div>`;
   html += `</div>`;
 
-  html += `<div class=\"form-group\"><label class=\"label label-icon\">${icons.book} マニュアル</label><textarea class=\"textarea\" id=\"f-roadmap\" rows=\"12\" placeholder=\"マニュアルの内容を記述(HTML可)\">${existing?.taskRoadmap ? escapeHtml(existing.taskRoadmap) : ''}</textarea></div>`;
+  html += `<div class="form-group"><label class="label label-icon">${icons.book} マニュアル</label><textarea class="textarea" id="f-roadmap" rows="12" placeholder="マニュアルの内容を記述（HTML可）">${existing?.taskRoadmap ? escapeHtml(existing.taskRoadmap) : ''}</textarea></div>`;
 
-  html += `<div class=\"flex gap-2\"><button class=\"btn btn-primary\" onclick=\"submitManualForm(${isEdit ? pageParams.editId : 'null'},${pageParams.projectId || 'null'})\">${isEdit ? '更新' : '作成'}</button><button class=\"btn btn-outline\" onclick=\"${isEdit ? `navigate('manual-detail',{id:${pageParams.editId}})`})` : `navigate('project-detail',{id:${pageParams.projectId}})`}\">キャンセル</button></div>`;
+  html += `<div class="flex gap-2"><button class="btn btn-primary" onclick="submitManualForm(${isEdit ? pageParams.editId : 'null'},${pageParams.projectId || 'null'})">${isEdit ? '更新' : '作成'}</button><button class="btn btn-outline" onclick="${isEdit ? `navigate('manual-detail',{id:${pageParams.editId}})` : `navigate('project-detail',{id:${pageParams.projectId}})`}">キャンセル</button></div>`;
   html += `</div>`;
   el.innerHTML = html;
 }
@@ -797,11 +797,11 @@ function submitManualForm(editId, projectId) {
 
 // ── MY TASKS ──
 function renderMyTasks(el) {
-  let html = `<div class=\"page-header\"><h1 class=\"page-title\">マイタスク</h1></div>`;
-  html += `<div class=\"card mb-4\" style=\"padding:16px 20px\"><div class=\"flex items-center gap-3\"><label class=\"text-sm\" style=\"color:var(--fg-muted);white-space:nowrap;font-weight:500\">責任者を選択</label><select class=\"select\" id=\"task-user-select\" onchange=\"renderTasksForUser()\"><option value=\"\">責任者を選んでください</option>`;
-  data.users.forEach(u => { html += `<option value=\"${u.id}\">${escapeHtml(u.name)}</option>`; });
-  html += `</select><span id=\"task-count\" class=\"text-sm\" style=\"color:var(--fg-muted)\"></span></div></div>`;
-  html += `<div id=\"task-list\"><div class=\"empty\" style=\"padding:48px\"><p>責任者を選択するとタスクが表示されます</p></div></div>`;
+  let html = `<div class="page-header"><h1 class="page-title">マイタスク</h1></div>`;
+  html += `<div class="card mb-4" style="padding:16px 20px"><div class="flex items-center gap-3"><label class="text-sm" style="color:var(--fg-muted);white-space:nowrap;font-weight:500">責任者を選択</label><select class="select" id="task-user-select" onchange="renderTasksForUser()"><option value="">責任者を選んでください</option>`;
+  data.users.forEach(u => { html += `<option value="${u.id}">${escapeHtml(u.name)}</option>`; });
+  html += `</select><span id="task-count" class="text-sm" style="color:var(--fg-muted)"></span></div></div>`;
+  html += `<div id="task-list"><div class="empty" style="padding:48px"><p>責任者を選択するとタスクが表示されます</p></div></div>`;
   el.innerHTML = html;
 }
 
@@ -809,19 +809,19 @@ function renderTasksForUser() {
   const uid = Number(document.getElementById('task-user-select').value);
   const container = document.getElementById('task-list');
   const countEl = document.getElementById('task-count');
-  if (!uid) { container.innerHTML = `<div class=\"empty\"><p>責任者を選択するとタスクが表示されます</p></div>`; countEl.textContent = ''; return; }
+  if (!uid) { container.innerHTML = `<div class="empty"><p>責任者を選択するとタスクが表示されます</p></div>`; countEl.textContent = ''; return; }
   const tasks = getManualsByUser(uid);
   countEl.textContent = `${tasks.length} 件のタスク`;
-  if (tasks.length === 0) { container.innerHTML = `<div class=\"empty\"><p>アサインされたマニュアルがありません</p></div>`; return; }
+  if (tasks.length === 0) { container.innerHTML = `<div class="empty"><p>アサインされたマニュアルがありません</p></div>`; return; }
   let html = '';
   tasks.forEach(t => {
     const project = getProject(t.manual.projectId);
-    html += `<div class=\"card mb-2\" onclick=\"navigate('manual-detail',{id:${t.manual.id}})\" style=\"cursor:pointer;padding:16px 20px\">
-      <div class=\"flex items-center gap-2 mb-2\"><span style=\"font-weight:600;font-size:13px\">${escapeHtml(t.manual.title)}</span></div>
-      <div class=\"purpose-box mb-2\"><div class=\"flex items-center gap-2\">${icons.target}<p class=\"text-sm\">${escapeHtml(t.manual.purpose)}</p></div></div>
-      <div class=\"flex items-center gap-3 text-xs\" style=\"color:var(--fg-muted)\">${icons.folder} ${escapeHtml(project?.name || '')}
-      ${t.manual.operationPace ? `<span class=\"badge badge-outline\">${escapeHtml(t.manual.operationPace)}</span>` : ''}
-      ${t.manual.responseSpeed ? `<span class=\"badge badge-outline\">${escapeHtml(t.manual.responseSpeed)}</span>` : ''}
+    html += `<div class="card mb-2" onclick="navigate('manual-detail',{id:${t.manual.id}})" style="cursor:pointer;padding:16px 20px">
+      <div class="flex items-center gap-2 mb-2"><span style="font-weight:600;font-size:13px">${escapeHtml(t.manual.title)}</span></div>
+      <div class="purpose-box mb-2"><div class="flex items-center gap-2">${icons.target}<p class="text-sm">${escapeHtml(t.manual.purpose)}</p></div></div>
+      <div class="flex items-center gap-3 text-xs" style="color:var(--fg-muted)">${icons.folder} ${escapeHtml(project?.name || '')}
+      ${t.manual.operationPace ? `<span class="badge badge-outline">${escapeHtml(t.manual.operationPace)}</span>` : ''}
+      ${t.manual.responseSpeed ? `<span class="badge badge-outline">${escapeHtml(t.manual.responseSpeed)}</span>` : ''}
       </div>
     </div>`;
   });
@@ -830,21 +830,21 @@ function renderTasksForUser() {
 
 // ── USERS ──
 function renderUsers(el) {
-  let html = `<div class=\"page-header\"><h1 class=\"page-title\">ユーザー管理</h1></div>`;
-  html += `<div class=\"card mb-4\"><div class=\"card-header\"><span class=\"text-xs\" style=\"font-weight:600;color:var(--fg-muted)\">ユーザー追加</span></div><div class=\"card-body\"><div class=\"flex gap-2\"><input class=\"input\" id=\"new-user-name\" placeholder=\"名前を入力\" style=\"flex:1\" onkeydown=\"if(event.key==='Enter')addUser()\"><button class=\"btn btn-primary\" onclick=\"addUser()\">${icons.plus} 追加</button></div></div></div>`;
-  html += `<div class=\"card\"><div class=\"card-header\"><span class=\"text-xs\" style=\"font-weight:600;color:var(--fg-muted)\">${icons.users} ユーザー一覧 <span class=\"badge badge-secondary\" style=\"margin-left:4px\">${data.users.length}</span></span></div><div class=\"card-body\">`;
+  let html = `<div class="page-header"><h1 class="page-title">ユーザー管理</h1></div>`;
+  html += `<div class="card mb-4"><div class="card-header"><span class="text-xs" style="font-weight:600;color:var(--fg-muted)">ユーザー追加</span></div><div class="card-body"><div class="flex gap-2"><input class="input" id="new-user-name" placeholder="名前を入力" style="flex:1" onkeydown="if(event.key==='Enter')addUser()"><button class="btn btn-primary" onclick="addUser()">${icons.plus} 追加</button></div></div></div>`;
+  html += `<div class="card"><div class="card-header"><span class="text-xs" style="font-weight:600;color:var(--fg-muted)">${icons.users} ユーザー一覧 <span class="badge badge-secondary" style="margin-left:4px">${data.users.length}</span></span></div><div class="card-body">`;
   if (data.users.length === 0) {
-    html += `<p class=\"text-sm\" style=\"color:var(--fg-muted);text-align:center;padding:16px\">ユーザーがいません</p>`;
+    html += `<p class="text-sm" style="color:var(--fg-muted);text-align:center;padding:16px">ユーザーがいません</p>`;
   } else {
     data.users.forEach(u => {
       const memberUrl = `${location.origin}${location.pathname}#member-${u.id}`;
-      html += `<div class=\"user-row\">
-        <div><div class=\"user-info\"><div class=\"avatar\">${(u.name || 'U').charAt(0).toUpperCase()}</div><div><p style=\"font-weight:500\">${escapeHtml(u.name || '名前未設定')}</p></div></div>
-        <div class=\"user-link\">${icons.link}<code>member/${u.id}</code></div></div>
-        <div class=\"user-actions\">
-          <button class=\"btn btn-ghost btn-icon\" title=\"責任者ページを開く\" onclick=\"navigate('member-page',{userId:${u.id}})\">${icons.external}</button>
-          <button class=\"btn btn-ghost btn-icon\" title=\"リンクをコピー\" onclick=\"navigator.clipboard.writeText('${memberUrl}');toast('リンクをコピーしました')\">${icons.copy}</button>
-          <button class=\"btn btn-ghost btn-icon\" style=\"color:var(--destructive)\" title=\"削除\" onclick=\"confirmDeleteUser(${u.id})\">${icons.trash}</button>
+      html += `<div class="user-row">
+        <div><div class="user-info"><div class="avatar">${(u.name || 'U').charAt(0).toUpperCase()}</div><div><p style="font-weight:500">${escapeHtml(u.name || '名前未設定')}</p></div></div>
+        <div class="user-link">${icons.link}<code>member/${u.id}</code></div></div>
+        <div class="user-actions">
+          <button class="btn btn-ghost btn-icon" title="責任者ページを開く" onclick="navigate('member-page',{userId:${u.id}})">${icons.external}</button>
+          <button class="btn btn-ghost btn-icon" title="リンクをコピー" onclick="navigator.clipboard.writeText('${memberUrl}');toast('リンクをコピーしました')">${icons.copy}</button>
+          <button class="btn btn-ghost btn-icon" style="color:var(--destructive)" title="削除" onclick="confirmDeleteUser(${u.id})">${icons.trash}</button>
         </div>
       </div>`;
     });
@@ -863,7 +863,7 @@ function addUser() {
 
 function confirmDeleteUser(id) {
   const user = getUser(id);
-  showModal('ユーザーを削除', `<p class=\"confirm-text\">「${escapeHtml(user?.name || '')}」を削除しますか?このユーザーのアサインや権限もすべて削除されます。</p>`, [
+  showModal('ユーザーを削除', `<p class="confirm-text">「${escapeHtml(user?.name || '')}」を削除しますか？このユーザーのアサインや権限もすべて削除されます。</p>`, [
     { label: 'キャンセル', onClick: (o) => o.remove() },
     { label: '削除', class: 'btn btn-destructive', onClick: (o) => { data.users = data.users.filter(u => u.id !== id); data.assignees = data.assignees.filter(a => a.userId !== id); data.permissions = data.permissions.filter(p => p.userId !== id); saveData(); toast('ユーザーを削除しました'); o.remove(); render(); }}
   ]);
@@ -871,19 +871,19 @@ function confirmDeleteUser(id) {
 
 // ── PERMISSIONS ──
 function renderPermissions(el) {
-  let html = `<div class=\"page-header\"><h1 class=\"page-title\">権限管理</h1></div>`;
-  html += `<p class=\"text-sm mb-4\" style=\"color:var(--fg-muted)\">プロジェクトごとにユーザーの閲覧・編集権限を設定できます。</p>`;
+  let html = `<div class="page-header"><h1 class="page-title">権限管理</h1></div>`;
+  html += `<p class="text-sm mb-4" style="color:var(--fg-muted)">プロジェクトごとにユーザーの閲覧・編集権限を設定できます。</p>`;
   data.projects.forEach(p => {
-    html += `<div class=\"card mb-4\"><div class=\"card-header\"><span class=\"card-title\">${icons.folder} ${escapeHtml(p.name)}</span></div><div class=\"card-body\">`;
+    html += `<div class="card mb-4"><div class="card-header"><span class="card-title">${icons.folder} ${escapeHtml(p.name)}</span></div><div class="card-body">`;
     if (data.users.length === 0) {
-      html += `<p class=\"text-sm\" style=\"color:var(--fg-muted)\">ユーザーが登録されていません</p>`;
+      html += `<p class="text-sm" style="color:var(--fg-muted)">ユーザーが登録されていません</p>`;
     } else {
-      html += `<table style=\"width:100%;border-collapse:collapse\"><thead><tr style=\"border-bottom:1px solid var(--border)\"><th style=\"text-align:left;padding:8px;font-size:12px;color:var(--fg-muted)\">ゆーざー</th><th style=\"text-align:center;padding:8px;font-size:12px;color:var(--fg-muted)\">閲覧</th><th style=\"text-align:center;padding:8px;font-size:12px;color:var(--fg-muted)\">編集</th></tr></thead><tbody>`;
+      html += `<table style="width:100%;border-collapse:collapse"><thead><tr style="border-bottom:1px solid var(--border)"><th style="text-align:left;padding:8px;font-size:12px;color:var(--fg-muted)">ユーザー</th><th style="text-align:center;padding:8px;font-size:12px;color:var(--fg-muted)">閲覧</th><th style="text-align:center;padding:8px;font-size:12px;color:var(--fg-muted)">編集</th></tr></thead><tbody>`;
       data.users.forEach(u => {
         const perm = data.permissions.find(x => x.projectId === p.id && x.userId === u.id) || { canView: 1, canEdit: 0 };
-        html += `<tr style=\"border-bottom:1px solid var(--border-light)\"><td style=\"padding:8px;font-size:13px\">${escapeHtml(u.name)}</td>
-          <td style=\"text-align:center;padding:8px\"><input type=\"checkbox\" ${perm.canView ? 'checked' : ''} onchange=\"togglePerm(${p.id},${u.id},'canView',this.checked)\"></td>
-          <td style=\"text-align:center;padding:8px\"><input type=\"checkbox\" ${perm.canEdit ? 'checked' : ''} onchange=\"togglePerm(${p.id},${u.id},'canEdit',this.checked)\"></td>
+        html += `<tr style="border-bottom:1px solid var(--border-light)"><td style="padding:8px;font-size:13px">${escapeHtml(u.name)}</td>
+          <td style="text-align:center;padding:8px"><input type="checkbox" ${perm.canView ? 'checked' : ''} onchange="togglePerm(${p.id},${u.id},'canView',this.checked)"></td>
+          <td style="text-align:center;padding:8px"><input type="checkbox" ${perm.canEdit ? 'checked' : ''} onchange="togglePerm(${p.id},${u.id},'canEdit',this.checked)"></td>
         </tr>`;
       });
       html += `</tbody></table>`;
@@ -914,20 +914,20 @@ function renderMemberPage(el) {
     projMap.get(proj.id).manuals.push(t.manual);
   });
 
-  let html = `<div class=\"doc-page\" style=\"padding:32px\">`;
-  html += `<button class=\"back-float\" onclick=\"navigate('users')\">${icons.arrowLeft} 管理画面に戻る</button>`;
-  html += `<div style=\"max-width:800px;margin:0 auto;padding-top:40px\">`;
-  html += `<h1 style=\"font-size:24px;font-weight:700;margin-bottom:24px\">${escapeHtml(user.name)} のマニュアル</h1>`;
+  let html = `<div class="doc-page" style="padding:32px">`;
+  html += `<button class="back-float" onclick="navigate('users')">${icons.arrowLeft} 管理画面に戻る</button>`;
+  html += `<div style="max-width:800px;margin:0 auto;padding-top:40px">`;
+  html += `<h1 style="font-size:24px;font-weight:700;margin-bottom:24px">${escapeHtml(user.name)} のマニュアル</h1>`;
 
   if (projMap.size === 0) {
-    html += `<div class=\"empty\"><p>アサインされたマニュアルがありません</p></div>`;
+    html += `<div class="empty"><p>アサインされたマニュアルがありません</p></div>`;
   } else {
     projMap.forEach(({ project, manuals }) => {
-      html += `<div class=\"mb-4\"><h2 style=\"font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px\">${icons.folder} ${escapeHtml(project.name)}</h2>`;
+      html += `<div class="mb-4"><h2 style="font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px">${icons.folder} ${escapeHtml(project.name)}</h2>`;
       manuals.forEach(m => {
-        html += `<div class=\"card mb-2\" onclick=\"navigate('manual-detail',{id:${m.id}})\" style=\"cursor:pointer;padding:16px 20px\">
-          <div class=\"flex items-center gap-2 mb-2\">${icons.book}<span style=\"font-weight:500\">${escapeHtml(m.title)}</span></div>
-          <div class=\"purpose-box\"><div class=\"purpose-label\">${icons.target} 目的</div><p class=\"text-sm\">${escapeHtml(m.purpose)}</p></div>
+        html += `<div class="card mb-2" onclick="navigate('manual-detail',{id:${m.id}})" style="cursor:pointer;padding:16px 20px">
+          <div class="flex items-center gap-2 mb-2">${icons.book}<span style="font-weight:500">${escapeHtml(m.title)}</span></div>
+          <div class="purpose-box"><div class="purpose-label">${icons.target} 目的</div><p class="text-sm">${escapeHtml(m.purpose)}</p></div>
         </div>`;
       });
       html += `</div>`;
@@ -941,8 +941,8 @@ function renderMemberPage(el) {
 function showProjectDialog(editProject) {
   const isEdit = !!editProject;
   showModal(isEdit ? 'プロジェクト編集' : '新規プロジェクト',
-    `<div class=\"form-group\"><label class=\"label\">プロジェクト名</label><input class=\"input\" id=\"d-proj-name\" value=\"${escapeHtml(editProject?.name || '')}\" placeholder=\"プロジェクト名を入力\"></div>
-     <div class=\"form-group\"><label class=\"label\">説明(任意)</label><textarea class=\"textarea\" id=\"d-proj-desc\" rows=\"3\" placeholder=\"プロジェクトの説明\">${escapeHtml(editProject?.description || '')}<"/textarea></div>`,
+    `<div class="form-group"><label class="label">プロジェクト名</label><input class="input" id="d-proj-name" value="${escapeHtml(editProject?.name || '')}" placeholder="プロジェクト名を入力"></div>
+     <div class="form-group"><label class="label">説明（任意）</label><textarea class="textarea" id="d-proj-desc" rows="3" placeholder="プロジェクトの説明">${escapeHtml(editProject?.description || '')}</textarea></div>`,
     [
       { label: 'キャンセル', onClick: o => o.remove() },
       { label: isEdit ? '更新' : '作成', class: 'btn btn-primary', onClick: o => {
@@ -963,7 +963,7 @@ function showProjectDialog(editProject) {
 }
 
 function confirmDeleteManual(id) {
-  showModal('マニュアルを削除', `<p class=\"confirm-text\">この操作は取り消せません。マニュアルに紐づく責任者情報も削除されます。</p>`, [
+  showModal('マニュアルを削除', `<p class="confirm-text">この操作は取り消せません。マニュアルに紐づく責任者情報も削除されます。</p>`, [
     { label: 'キャンセル', onClick: o => o.remove() },
     { label: '削除', class: 'btn btn-destructive', onClick: o => {
       const m = getManual(id);
@@ -979,10 +979,10 @@ function confirmDeleteManual(id) {
 function showAddAssigneeDialog(manualId) {
   const currentAssignees = data.assignees.filter(a => a.manualId === manualId).map(a => a.userId);
   const available = data.users.filter(u => !currentAssignees.includes(u.id));
-  let options = available.map(u => `<option value=\"${u.id}\">${escapeHtml(u.name)}</option>`).join('');
+  let options = available.map(u => `<option value="${u.id}">${escapeHtml(u.name)}</option>`).join('');
   if (!options) options = '<option disabled>追加可能なユーザーがいません</option>';
   showModal('責任者を追加',
-    `<div class=\"form-group\"><select class=\"select\" id=\"d-assignee\" style=\"width:100%\"><option value=\"\">ユーザーを選択</option>${options}</select></div>`,
+    `<div class="form-group"><select class="select" id="d-assignee" style="width:100%"><option value="">ユーザーを選択</option>${options}</select></div>`,
     [
       { label: 'キャンセル', onClick: o => o.remove() },
       { label: '追加', class: 'btn btn-primary', onClick: o => {
@@ -1004,4 +1004,4 @@ function removeAssignee(manualId, userId) {
 render();
 </script>
 </body>
-</html>1
+</html>
