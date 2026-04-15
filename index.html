@@ -121,6 +121,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .user-col{display:flex;flex-direction:column;gap:12px}
 .project-row{display:flex;align-items:flex-start;gap:24px}
 .manuals-col{display:flex;flex-direction:column;gap:8px}
+.node-project-large{padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.12);user-select:none;white-space:nowrap;cursor:pointer;transition:all .15s}
+.node-project-large:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.node-manual-assignees{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.node-manual-assignee{font-size:10px;padding:1px 6px;border-radius:4px;background:var(--primary-light);color:var(--primary-fg)}
+.project-path{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--fg-muted)}
+.project-path-sep::before{content:'\203A';color:var(--fg-muted2)}
+.cascade-selectors{display:flex;gap:12px;flex-wrap:wrap}
+.cascade-selectors .form-group{flex:1;min-width:180px}
 
 /* Zoom controls */
 .zoom-controls{display:flex;align-items:center;gap:4px;background:var(--bg-muted);border:1px solid var(--border);border-radius:8px;padding:2px}
@@ -275,14 +283,18 @@ const DEFAULT_DATA = {
     { id: 3, name: '鈴木一郎' },
   ],
   projects: [
-    { id: 1, name: 'カスタマーサポート', description: '顧客対応に関するマニュアル群', createdBy: 0 },
-    { id: 2, name: '営業チーム', description: '営業プロセスのマニュアル群', createdBy: 0 },
+    { id: 1, name: 'カスタマーサポート', description: '顧客対応に関するプロジェクト', parentId: null, createdBy: 0 },
+    { id: 2, name: '営業チーム', description: '営業プロセスのプロジェクト', parentId: null, createdBy: 0 },
+    { id: 3, name: '問い合わせ対応', description: '顧客からの問い合わせ管理', parentId: 1, createdBy: 0 },
+    { id: 4, name: 'FAQ管理', description: 'FAQの整理・更新', parentId: 1, createdBy: 0 },
+    { id: 5, name: '新規顧客開拓', description: '新規リード獲得', parentId: 2, createdBy: 0 },
+    { id: 6, name: '商談管理', description: '商談の進捗管理', parentId: 2, createdBy: 0 },
   ],
   manuals: [
-    { id: 1, projectId: 1, title: '問い合わせ対応マニュアル', purpose: 'お客様からの問い合わせに対し、迅速かつ丁寧に対応し、顧客満足度を維持・向上させること', operationPace: '週5日、9:00-18:00', responseSpeed: '初回応答：30分以内、解決：24時間以内', taskRoadmap: '<h2>対応フロー</h2><ol><li><strong>問い合わせ受信</strong>：チケットシステムで受付</li><li><strong>分類・優先度判定</strong>：緊急/通常/低優先度に分類</li><li><strong>対応開始</strong>：担当者をアサイン</li><li><strong>解決・クローズ</strong>：解決後にフォローアップ</li></ol><h2>エスカレーション基準</h2><ul><li>2時間以内に解決できない場合 → リーダーへエスカレーション</li><li>クレーム案件 → マネージャーへ即時報告</li></ul>', authority: 'チケットの作成・編集・クローズ権限', createdBy: 0 },
-    { id: 2, projectId: 1, title: 'FAQ管理マニュアル', purpose: 'よくある質問を整理・更新し、自己解決率を向上させること', operationPace: '週1回の定期更新', responseSpeed: '新規FAQ追加：3営業日以内', taskRoadmap: '<h2>FAQ作成手順</h2><p>問い合わせデータを分析し、须出質問を抽出します。</p><ol><li>月次で問い合わせ傾向を分析</li><li>新規FAQドラフトを作成</li><li>レビュー・承認</li><li>公開・周知</li></ol>', authority: 'FAQの作成・編集・公開権限', createdBy: 0 },
-    { id: 3, projectId: 2, title: '新規顧客開拓マニュアル', purpose: '新規顧客を効率的に開拓し、月間目標のリード獲得数を達成すること', operationPace: '週5日、フルタイム稼働', responseSpeed: 'リード発生から1時間以内に初回コンタクト', taskRoadmap: '<h2>開拓プロセス</h2><ol><li><strong>ターゲットリスト作成</strong></li><li><strong>初回アプローチ</strong>（メール/電話）</li><li><strong>ニーズヒアリング</strong></li><li><strong>提案書作成・送付</strong></li><li><strong>フォローアップ</strong></li></ol>', authority: 'CRMへの顧客情報登録・編集権限', createdBy: 0 },
-    { id: 4, projectId: 2, title: '商談管理マニュアル', purpose: '商談の進捗を正確に管理し、成約率を最大化すること', operationPace: '毎日のCRM更新、週次の商談レビュー', responseSpeed: '商談ステータス変更：即日更新', taskRoadmap: '<h2>商談ステージ管理</h2><ul><li><mark>初回面談</mark> → 課題ヒアリング</li><li><mark>提案</mark> → ソリューション提示</li><li><mark>見積</mark> → 価格提示・交渉</li><li><mark>クロージング</mark> → 契約締結</li></ul>', authority: '商談の作成・編集、見積書の発行権限', createdBy: 0 },
+    { id: 1, projectId: 3, title: '問い合わせ対応マニュアル', purpose: 'お客様からの問い合わせに対し、迅速かつ丁寧に対応し、顧客満足度を維持・向上させること', operationPace: '週5日、9:00-18:00', responseSpeed: '初回応答：30分以内、解決：24時間以内', taskRoadmap: '<h2>対応フロー</h2><ol><li><strong>問い合わせ受信</strong>：チケットシステムで受付</li><li><strong>分類・優先度判定</strong>：緊急/通常/低優先度に分類</li><li><strong>対応開始</strong>：担当者をアサイン</li><li><strong>解決・クローズ</strong>：解決後にフォローアップ</li></ol><h2>エスカレーション基準</h2><ul><li>2時間以内に解決できない場合 → リーダーへエスカレーション</li><li>クレーム案件 → マネージャーへ即時報告</li></ul>', authority: 'チケットの作成・編集・クローズ権限', createdBy: 0 },
+    { id: 2, projectId: 4, title: 'FAQ管理マニュアル', purpose: 'よくある質問を整理・更新し、自己解決率を向上させること', operationPace: '週1回の定期更新', responseSpeed: '新規FAQ追加：3営業日以内', taskRoadmap: '<h2>FAQ作成手順</h2><p>問い合わせデータを分析し、须出質問を抽出します。</p><ol><li>月次で問い合わせ傾向を分析</li><li>新規FAQドラフトを作成</li><li>レビュー・承認</li><li>公開・周知</li></ol>', authority: 'FAQの作成・編集・公開権限', createdBy: 0 },
+    { id: 3, projectId: 5, title: '新規顧客開拓マニュアル', purpose: '新規顧客を効率的に開拓し、月間目標のリード獲得数を達成すること', operationPace: '週5日、フルタイム稼働', responseSpeed: 'リード発生から1時間以内に初回コンタクト', taskRoadmap: '<h2>開拓プロセス</h2><ol><li><strong>ターゲットリスト作成</strong></li><li><strong>初回アプローチ</strong>（メール/電話）</li><li><strong>ニーズヒアリング</strong></li><li><strong>提案書作成・送付</strong></li><li><strong>フォローアップ</strong></li></ol>', authority: 'CRMへの顧客情報登録・編集権限', createdBy: 0 },
+    { id: 4, projectId: 6, title: '商談管理マニュアル', purpose: '商談の進捗を正確に管理し、成約率を最大化すること', operationPace: '毎日のCRM更新、週次の商談レビュー', responseSpeed: '商談ステータス変更：即日更新', taskRoadmap: '<h2>商談ステージ管理</h2><ul><li><mark>初回面談</mark> → 課題ヒアリング</li><li><mark>提案</mark> → ソリューション提示</li><li><mark>見積</mark> → 価格提示・交渉</li><li><mark>クロージング</mark> → 契約締結</li></ul>', authority: '商談の作成・編集、見積書の発行権限', createdBy: 0 },
   ],
   assignees: [
     { manualId: 1, userId: 1 },
@@ -294,7 +306,7 @@ const DEFAULT_DATA = {
   ],
   permissions: [],
   nextUserId: 4,
-  nextProjectId: 3,
+  nextProjectId: 7,
   nextManualId: 5,
 };
 
@@ -412,6 +424,48 @@ function getFullMap() {
 }
 
 // ──────────────────────────────────────────────────────
+// PROJECT HIERARCHY HELPERS
+// ──────────────────────────────────────────────────────
+function getRootProjects() { return data.projects.filter(p => !p.parentId); }
+function getChildProjects(parentId) { return data.projects.filter(p => p.parentId === parentId); }
+function getProjectPath(projectId) {
+  const path = [];
+  let current = getProject(projectId);
+  while (current) {
+    path.unshift(current);
+    current = current.parentId ? getProject(current.parentId) : null;
+  }
+  return path;
+}
+function getProjectPathHtml(projectId) {
+  const path = getProjectPath(projectId);
+  return path.map(p => escapeHtml(p.name)).join(' <span class="project-path-sep"></span> ');
+}
+function getProjectTree(parentId) {
+  const pid = arguments.length === 0 ? null : parentId;
+  const projects = data.projects.filter(p => (p.parentId || null) === pid);
+  return projects.map(p => {
+    const children = getProjectTree(p.id);
+    const manuals = getManualsByProject(p.id).map(m => ({
+      ...m,
+      assignees: getAssigneesForManual(m.id)
+    }));
+    return { ...p, children, manuals };
+  });
+}
+function getAllDescendantProjectIds(parentId) {
+  const children = data.projects.filter(p => p.parentId === parentId);
+  let ids = children.map(c => c.id);
+  children.forEach(c => { ids = ids.concat(getAllDescendantProjectIds(c.id)); });
+  return ids;
+}
+function getManualCountForProjectTree(pid) {
+  let count = getManualCountForProject(pid);
+  getAllDescendantProjectIds(pid).forEach(cid => { count += getManualCountForProject(cid); });
+  return count;
+}
+
+// ──────────────────────────────────────────────────────
 // MODAL HELPER
 // ──────────────────────────────────────────────────────
 function showModal(title, bodyHtml, actions) {
@@ -469,10 +523,50 @@ function setMapZoom(z) {
   if (label) label.textContent = Math.round(mapZoom * 100) + '%';
 }
 
+function renderMapManualNode(m) {
+  let html = `<div class="node-manual" data-node="manual-${m.id}" onclick="navigate('manual-detail',{id:${m.id}})">
+    <div class="node-manual-title">${escapeHtml(m.title)}</div>
+    <div class="node-manual-purpose">${icons.target}<span class="line-clamp-2">${escapeHtml(m.purpose)}</span></div>`;
+  if (m.assignees && m.assignees.length > 0) {
+    html += `<div class="node-manual-assignees">`;
+    m.assignees.forEach(a => {
+      html += `<span class="node-manual-assignee">${escapeHtml(a.user?.name || '不明')}</span>`;
+    });
+    html += `</div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function renderProjectBranch(proj, color) {
+  let html = '';
+  if (proj.children.length > 0) {
+    html += `<div class="user-col">`;
+    proj.children.forEach(child => {
+      html += `<div class="project-row">`;
+      html += `<div class="node-project" data-node="proj-${child.id}" style="background:${color.light};color:${color.text};border-color:${color.bg}40" onclick="navigate('project-detail',{id:${child.id}})">${escapeHtml(child.name)} <span style="opacity:.6;font-size:11px">(${getManualCountForProjectTree(child.id)})</span></div>`;
+      html += renderProjectBranch(child, color);
+      if (child.manuals.length > 0 && child.children.length === 0) {
+        html += `<div class="manuals-col">`;
+        child.manuals.forEach(m => { html += renderMapManualNode(m); });
+        html += `</div>`;
+      }
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+  if (proj.manuals.length > 0 && proj.children.length === 0) {
+    html += `<div class="manuals-col">`;
+    proj.manuals.forEach(m => { html += renderMapManualNode(m); });
+    html += `</div>`;
+  }
+  return html;
+}
+
 function renderHome(el) {
-  const grouped = getFullMap();
-  if (grouped.length === 0) {
-    el.innerHTML = `<div class="page-header"><h1 class="page-title">全体マップ</h1></div><div class="empty"><p>責任者がアサインされたマニュアルがまだありません</p></div>`;
+  const tree = getProjectTree();
+  if (tree.length === 0) {
+    el.innerHTML = `<div class="page-header"><h1 class="page-title">全体マップ</h1></div><div class="empty"><p>プロジェクトがまだありません</p></div>`;
     return;
   }
 
@@ -491,24 +585,12 @@ function renderHome(el) {
   html += `<div style="display:flex;flex-direction:column;justify-content:center;padding-top:32px"><div class="node-root" data-node="root">BOチーム</div></div>`;
 
   html += `<div class="user-col">`;
-  grouped.forEach((user, ui) => {
-    const c = USER_COLORS[ui % USER_COLORS.length];
+  tree.forEach((proj, pi) => {
+    const c = USER_COLORS[pi % USER_COLORS.length];
     html += `<div style="display:flex;align-items:flex-start;gap:24px">`;
-    html += `<div class="node-user" data-node="user-${user.userId}" style="background:${c.bg}">${escapeHtml(user.userName || '名前未設定')} <span style="opacity:.75;font-size:11px">(${user.projects.reduce((s,p) => s + p.manuals.length, 0)})</span></div>`;
-    html += `<div class="user-col">`;
-    user.projects.forEach(proj => {
-      html += `<div class="project-row">`;
-      html += `<div class="node-project" data-node="proj-${user.userId}-${proj.projectId}" style="background:${c.light};color:${c.text};border-color:${c.bg}40">${escapeHtml(proj.projectName)} <span style="opacity:.6;font-size:11px">(${proj.manuals.length})</span></div>`;
-      html += `<div class="manuals-col">`;
-      proj.manuals.forEach(m => {
-        html += `<div class="node-manual" data-node="manual-${user.userId}-${m.id}" onclick="navigate('manual-detail',{id:${m.id}})">
-          <div class="node-manual-title">${escapeHtml(m.title)}</div>
-          <div class="node-manual-purpose">${icons.target}<span class="line-clamp-2">${escapeHtml(m.purpose)}</span></div>
-        </div>`;
-      });
-      html += `</div></div>`;
-    });
-    html += `</div></div>`;
+    html += `<div class="node-project-large" data-node="proj-${proj.id}" style="background:${c.bg}" onclick="navigate('project-detail',{id:${proj.id}})">${escapeHtml(proj.name)} <span style="opacity:.75;font-size:11px">(${getManualCountForProjectTree(proj.id)})</span></div>`;
+    html += renderProjectBranch(proj, c);
+    html += `</div>`;
   });
   html += `</div></div></div>`;
   el.innerHTML = html;
@@ -525,7 +607,7 @@ function renderHome(el) {
   // Pan support
   let isPanning = false, panStartX = 0, panStartY = 0, scrollStartX = 0, scrollStartY = 0;
   viewport.addEventListener('mousedown', (e) => {
-    if (e.target.closest('.node-manual,.node-user,.node-project,.node-root')) return;
+    if (e.target.closest('.node-manual,.node-project-large,.node-project,.node-root')) return;
     isPanning = true;
     panStartX = e.clientX; panStartY = e.clientY;
     scrollStartX = viewport.scrollLeft; scrollStartY = viewport.scrollTop;
@@ -539,10 +621,10 @@ function renderHome(el) {
   document.addEventListener('mouseup', () => { isPanning = false; viewport.style.cursor = ''; });
 
   // Draw SVG connection lines after layout
-  requestAnimationFrame(() => requestAnimationFrame(() => drawMindmapLines(grouped)));
+  requestAnimationFrame(() => requestAnimationFrame(() => drawMindmapLines(tree)));
 }
 
-function drawMindmapLines(grouped) {
+function drawMindmapLines(tree) {
   const svg = document.getElementById('mindmap-svg');
   const inner = document.getElementById('mindmap-inner');
   if (!svg || !inner) return;
@@ -563,36 +645,52 @@ function drawMindmapLines(grouped) {
     };
   }
 
-  // Collect all connections
   const lines = [];
   const rootNode = inner.querySelector('[data-node="root"]');
   const rootPos = getCenter(rootNode);
   if (!rootPos) return;
 
-  grouped.forEach((user, ui) => {
-    const c = USER_COLORS[ui % USER_COLORS.length];
-    const userNode = inner.querySelector(`[data-node="user-${user.userId}"]`);
-    const userPos = getCenter(userNode);
-    if (userPos) {
-      lines.push({ from: rootPos, to: userPos, color: c.bg, width: 2.5 });
-      user.projects.forEach(proj => {
-        const projNode = inner.querySelector(`[data-node="proj-${user.userId}-${proj.projectId}"]`);
-        const projPos = getCenter(projNode);
-        if (projPos) {
-          lines.push({ from: userPos, to: projPos, color: c.bg, width: 1.8, opacity: 0.6 });
-          proj.manuals.forEach(m => {
-            const manualNode = inner.querySelector(`[data-node="manual-${user.userId}-${m.id}"]`);
-            const manualPos = getCenter(manualNode);
-            if (manualPos) {
-              lines.push({ from: projPos, to: manualPos, color: c.bg, width: 1.2, opacity: 0.35 });
-            }
-          });
+  function collectLines(projList, parentPos, color) {
+    projList.forEach(proj => {
+      const projNode = inner.querySelector(`[data-node="proj-${proj.id}"]`);
+      const projPos = getCenter(projNode);
+      if (!projPos) return;
+      lines.push({ from: parentPos, to: projPos, color, width: 1.8, opacity: 0.6 });
+      if (proj.children.length > 0) {
+        collectLines(proj.children, projPos, color);
+      }
+      if (proj.children.length === 0) {
+        proj.manuals.forEach(m => {
+          const manualNode = inner.querySelector(`[data-node="manual-${m.id}"]`);
+          const manualPos = getCenter(manualNode);
+          if (manualPos) {
+            lines.push({ from: projPos, to: manualPos, color, width: 1.2, opacity: 0.35 });
+          }
+        });
+      }
+    });
+  }
+
+  tree.forEach((proj, pi) => {
+    const c = USER_COLORS[pi % USER_COLORS.length];
+    const projNode = inner.querySelector(`[data-node="proj-${proj.id}"]`);
+    const projPos = getCenter(projNode);
+    if (!projPos) return;
+    lines.push({ from: rootPos, to: projPos, color: c.bg, width: 2.5 });
+    if (proj.children.length > 0) {
+      collectLines(proj.children, projPos, c.bg);
+    }
+    if (proj.children.length === 0) {
+      proj.manuals.forEach(m => {
+        const manualNode = inner.querySelector(`[data-node="manual-${m.id}"]`);
+        const manualPos = getCenter(manualNode);
+        if (manualPos) {
+          lines.push({ from: projPos, to: manualPos, color: c.bg, width: 1.2, opacity: 0.35 });
         }
       });
     }
   });
 
-  // Set SVG size to match inner content
   const innerW = inner.scrollWidth;
   const innerH = inner.scrollHeight;
   svg.setAttribute('width', innerW);
@@ -614,13 +712,14 @@ function drawMindmapLines(grouped) {
 
 // ── PROJECTS ──
 function renderProjects(el) {
+  const rootProjects = getRootProjects();
   let html = `<div class="page-header"><h1 class="page-title">プロジェクト</h1><button class="btn btn-primary" onclick="showProjectDialog()">${icons.plus} 新規プロジェクト</button></div>`;
-  if (data.projects.length === 0) {
+  if (rootProjects.length === 0) {
     html += `<div class="empty">${icons.folder}<p>プロジェクトがありません</p><button class="btn btn-outline mt-4" onclick="showProjectDialog()">${icons.plus} 最初のプロジェクトを作成</button></div>`;
   } else {
     html += `<div class="grid grid-3">`;
-    data.projects.forEach(p => {
-      const count = getManualCountForProject(p.id);
+    rootProjects.forEach(p => {
+      const count = getManualCountForProjectTree(p.id);
       html += `<div class="card" onclick="navigate('project-detail',{id:${p.id}})" style="cursor:pointer">
         <div class="card-header"><div class="flex items-center gap-2">${icons.folder}<span class="card-title">${escapeHtml(p.name)}</span></div></div>
         <div class="card-body">
@@ -639,20 +738,51 @@ function renderProjectDetail(el) {
   const project = getProject(pageParams.id);
   if (!project) { el.innerHTML = '<p>プロジェクトが見つかりません</p>'; return; }
   const manuals = getManualsByProject(project.id);
-  let html = `<button class="btn btn-ghost btn-sm mb-4" onclick="navigate('projects')">${icons.arrowLeft} プロジェクト一覧</button>`;
-  html += `<div class="page-header"><div><h1 class="page-title">${escapeHtml(project.name)}</h1>${project.description ? `<p style="color:var(--fg-muted);margin-top:4px">${escapeHtml(project.description)}</p>` : ''}</div><button class="btn btn-primary" onclick="navigate('manual-form',{projectId:${project.id}})">${icons.plus} マニュアル作成</button></div>`;
-  if (manuals.length === 0) {
-    html += `<div class="empty">${icons.book}<p>マニュアルがまだありません</p></div>`;
-  } else {
+  const childProjects = getChildProjects(project.id);
+  const path = getProjectPath(project.id);
+
+  let html = `<button class="btn btn-ghost btn-sm mb-4" onclick="${project.parentId ? `navigate('project-detail',{id:${project.parentId}})` : `navigate('projects')`}">${icons.arrowLeft} ${project.parentId ? escapeHtml(getProject(project.parentId)?.name || '戻る') : 'プロジェクト一覧'}</button>`;
+
+  if (path.length > 1) {
+    html += `<div class="project-path mb-2" style="font-size:12px">${path.slice(0, -1).map(p => `<span style="cursor:pointer" onclick="navigate('project-detail',{id:${p.id}})">${escapeHtml(p.name)}</span>`).join(' <span class="project-path-sep"></span> ')} <span class="project-path-sep"></span> <strong>${escapeHtml(project.name)}</strong></div>`;
+  }
+
+  html += `<div class="page-header"><div><h1 class="page-title">${escapeHtml(project.name)}</h1>${project.description ? `<p style="color:var(--fg-muted);margin-top:4px">${escapeHtml(project.description)}</p>` : ''}</div><div class="flex gap-2">`;
+  html += `<button class="btn btn-outline" onclick="showProjectDialog(null,${project.id})">${icons.plus} サブプロジェクト</button>`;
+  html += `<button class="btn btn-primary" onclick="navigate('manual-form',{projectId:${project.id}})">${icons.plus} マニュアル作成</button>`;
+  html += `</div></div>`;
+
+  if (childProjects.length > 0) {
+    html += `<h2 style="font-size:14px;font-weight:600;color:var(--fg-muted);margin-bottom:12px">サブプロジェクト</h2>`;
+    html += `<div class="grid grid-3 mb-4">`;
+    childProjects.forEach(cp => {
+      const count = getManualCountForProjectTree(cp.id);
+      html += `<div class="card" onclick="navigate('project-detail',{id:${cp.id}})" style="cursor:pointer">
+        <div class="card-header"><div class="flex items-center gap-2">${icons.folder}<span class="card-title">${escapeHtml(cp.name)}</span></div></div>
+        <div class="card-body">
+          ${cp.description ? `<p class="text-sm" style="color:var(--fg-muted);margin-bottom:12px">${escapeHtml(cp.description)}</p>` : ''}
+          <span class="badge badge-secondary">${icons.book} ${count} マニュアル</span>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (manuals.length > 0) {
+    if (childProjects.length > 0) { html += `<h2 style="font-size:14px;font-weight:600;color:var(--fg-muted);margin-bottom:12px">マニュアル</h2>`; }
     html += `<div class="grid grid-2">`;
     manuals.forEach(m => {
       const assignees = getAssigneesForManual(m.id);
       html += `<div class="card" onclick="navigate('manual-detail',{id:${m.id}})" style="cursor:pointer">
         <div class="card-header"><div class="flex items-center gap-2">${icons.book}<span class="card-title">${escapeHtml(m.title)}</span></div></div>
-        <div class="card-body"><div class="purpose-box"><div class="purpose-label">${icons.target} 果たすべき責任（目的）</div><p class="text-sm line-clamp-2">${escapeHtml(m.purpose)}</p></div><div class="mt-2"><span class="badge badge-secondary">${icons.users} ${assignees.length} 責任h��</span></div></div>
+        <div class="card-body"><div class="purpose-box"><div class="purpose-label">${icons.target} 果たすべき責任（目的）</div><p class="text-sm line-clamp-2">${escapeHtml(m.purpose)}</p></div><div class="mt-2"><span class="badge badge-secondary">${icons.users} ${assignees.length} 責任者</span></div></div>
       </div>`;
     });
     html += `</div>`;
+  }
+
+  if (manuals.length === 0 && childProjects.length === 0) {
+    html += `<div class="empty">${icons.book}<p>サブプロジェクトやマニュアルがまだありません</p></div>`;
   }
   el.innerHTML = html;
 }
@@ -673,7 +803,7 @@ function renderManualList(el) {
             <div class="purpose-box"><div class="purpose-label">${icons.target} 目的</div><p class="text-sm line-clamp-2">${escapeHtml(m.purpose)}</p></div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
-            <span class="badge badge-outline">${icons.folder} ${escapeHtml(project?.name || '')}</span>
+            <span class="badge badge-outline">${icons.folder} <span class="project-path">${getProjectPathHtml(m.projectId)}</span></span>
             <span class="badge badge-secondary">${icons.users} ${assignees.length} 責任者</span>
           </div>
         </div>
@@ -703,6 +833,7 @@ function renderManualDetail(el) {
   html += `<aside class="doc-toc"><div class="doc-toc-title">目次</div><div id="toc-links"></div></aside>`;
   // Main
   html += `<main class="doc-main">`;
+  html += `<div class="project-path mb-2" style="font-size:12px">${icons.folder} ${getProjectPathHtml(manual.projectId)}</div>`;
   html += `<h1 class="doc-title">${escapeHtml(manual.title)}</h1>`;
   // Assignees
   html += `<div class="doc-assignees">`;
@@ -755,6 +886,17 @@ function renderManualForm(el) {
   html += `<h1 class="page-title mb-4">${isEdit ? 'マニュアル編集' : '新規マニュアル作成'}</h1>`;
   html += `<div style="max-width:800px">`;
 
+  // Cascading project selectors
+  const rootProjects = getRootProjects();
+  html += `<div class="card mb-4" style="border:1px solid var(--border);padding:16px"><label class="label" style="margin-bottom:12px">${icons.folder} 所属プロジェクト <span style="color:var(--destructive)">*</span></label>`;
+  html += `<div class="cascade-selectors">`;
+  html += `<div class="form-group"><label class="label" style="font-size:11px;color:var(--fg-muted)">大プロジェクト</label><select class="select" id="f-project-large" onchange="onProjectLargeChange()" style="width:100%"><option value="">選択してください</option>`;
+  rootProjects.forEach(p => { html += `<option value="${p.id}">${escapeHtml(p.name)}</option>`; });
+  html += `</select></div>`;
+  html += `<div class="form-group" id="f-project-mid-group" style="display:none"><label class="label" style="font-size:11px;color:var(--fg-muted)">中プロジェクト</label><select class="select" id="f-project-mid" onchange="onProjectMidChange()" style="width:100%"><option value="">選択してください</option></select></div>`;
+  html += `<div class="form-group" id="f-project-small-group" style="display:none"><label class="label" style="font-size:11px;color:var(--fg-muted)">小プロジェクト</label><select class="select" id="f-project-small" style="width:100%"><option value="">選択してください</option></select></div>`;
+  html += `</div></div>`;
+
   html += `<div class="form-group"><label class="label">タイトル <span style="color:var(--destructive)">*</span></label><input class="input" id="f-title" value="${escapeHtml(existing?.title || '')}" placeholder="マニュアルのタイトル"></div>`;
 
   html += `<div class="card mb-4" style="border:2px solid rgba(37,99,235,.2);background:rgba(37,99,235,.03)"><div style="padding:16px">
@@ -762,32 +904,97 @@ function renderManualForm(el) {
     <textarea class="textarea" id="f-purpose" rows="4" placeholder="このマニュアルの果たすべき責任・目的を記述してください">${escapeHtml(existing?.purpose || '')}</textarea>
   </div></div>`;
 
-  html += `<div class="form-group"><label class="label label-icon">${icons.shield} 権限</label><textarea class="textarea" id="f-authority" rows="3" placeholder="責任者に付与される権限の節囲">${escapeHtml(existing?.authority || '')}</textarea></div>`;
+  html += `<div class="form-group"><label class="label label-icon">${icons.shield} 権限</label><textarea class="textarea" id="f-authority" rows="3" placeholder="責任者に付与される権限の範囲">${escapeHtml(existing?.authority || '')}</textarea></div>`;
 
   html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">`;
-  html += `<div><label class="label label-icon">${icons.clock} �t働ペース</label><textarea class="textarea" id="f-pace" rows="3" placeholder="例：週5日、9:00-18:00">${escapeHtml(existing?.operationPace || '')}</textarea></div>`;
+  html += `<div><label class="label label-icon">${icons.clock} 稼働ペース</label><textarea class="textarea" id="f-pace" rows="3" placeholder="例：週5日、9:00-18:00">${escapeHtml(existing?.operationPace || '')}</textarea></div>`;
   html += `<div><label class="label label-icon">${icons.zap} 対応スピード</label><textarea class="textarea" id="f-speed" rows="3" placeholder="例：問い合わせから24時間以内に対応">${escapeHtml(existing?.responseSpeed || '')}</textarea></div>`;
   html += `</div>`;
 
   html += `<div class="form-group"><label class="label label-icon">${icons.book} マニュアル</label><textarea class="textarea" id="f-roadmap" rows="12" placeholder="マニュアルの内容を記述（HTML可）">${existing?.taskRoadmap ? escapeHtml(existing.taskRoadmap) : ''}</textarea></div>`;
 
-  html += `<div class="flex gap-2"><button class="btn btn-primary" onclick="submitManualForm(${isEdit ? pageParams.editId : 'null'},${pageParams.projectId || 'null'})">${isEdit ? '更新' : '作成'}</button><button class="btn btn-outline" onclick="${isEdit ? `navigate('manual-detail',{id:${pageParams.editId}})` : `navigate('project-detail',{id:${pageParams.projectId}})`}">キャンセル</button></div>`;
+  html += `<div class="flex gap-2"><button class="btn btn-primary" onclick="submitManualForm(${isEdit ? pageParams.editId : 'null'})">${isEdit ? '更新' : '作成'}</button><button class="btn btn-outline" onclick="${isEdit ? `navigate('manual-detail',{id:${pageParams.editId}})` : `navigate('project-detail',{id:${pageParams.projectId}})`}">キャンセル</button></div>`;
   html += `</div>`;
   el.innerHTML = html;
+
+  // Pre-select project hierarchy
+  const targetProjectId = existing ? existing.projectId : pageParams.projectId;
+  if (targetProjectId) {
+    initProjectSelectors(targetProjectId);
+  }
 }
 
-function submitManualForm(editId, projectId) {
+function onProjectLargeChange() {
+  const largeId = Number(document.getElementById('f-project-large').value);
+  const midGroup = document.getElementById('f-project-mid-group');
+  const smallGroup = document.getElementById('f-project-small-group');
+  const midSelect = document.getElementById('f-project-mid');
+  if (!largeId) { midGroup.style.display = 'none'; smallGroup.style.display = 'none'; return; }
+  const children = getChildProjects(largeId);
+  if (children.length > 0) {
+    midSelect.innerHTML = '<option value="">選択してください</option>' + children.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    midGroup.style.display = '';
+  } else { midGroup.style.display = 'none'; }
+  smallGroup.style.display = 'none';
+}
+
+function onProjectMidChange() {
+  const midId = Number(document.getElementById('f-project-mid').value);
+  const smallGroup = document.getElementById('f-project-small-group');
+  const smallSelect = document.getElementById('f-project-small');
+  if (!midId) { smallGroup.style.display = 'none'; return; }
+  const children = getChildProjects(midId);
+  if (children.length > 0) {
+    smallSelect.innerHTML = '<option value="">選択してください</option>' + children.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    smallGroup.style.display = '';
+  } else { smallGroup.style.display = 'none'; }
+}
+
+function getSelectedProjectId() {
+  const smallEl = document.getElementById('f-project-small');
+  const midEl = document.getElementById('f-project-mid');
+  const largeEl = document.getElementById('f-project-large');
+  const smallId = smallEl ? Number(smallEl.value) : 0;
+  if (smallId) return smallId;
+  const midId = midEl ? Number(midEl.value) : 0;
+  if (midId) return midId;
+  const largeId = largeEl ? Number(largeEl.value) : 0;
+  return largeId;
+}
+
+function initProjectSelectors(targetProjectId) {
+  const path = getProjectPath(targetProjectId);
+  if (path.length === 0) return;
+  const largeSelect = document.getElementById('f-project-large');
+  if (path[0]) {
+    largeSelect.value = path[0].id;
+    onProjectLargeChange();
+    if (path[1]) {
+      const midSelect = document.getElementById('f-project-mid');
+      midSelect.value = path[1].id;
+      onProjectMidChange();
+      if (path[2]) {
+        const smallSelect = document.getElementById('f-project-small');
+        smallSelect.value = path[2].id;
+      }
+    }
+  }
+}
+
+function submitManualForm(editId) {
   const title = document.getElementById('f-title').value.trim();
   const purpose = document.getElementById('f-purpose').value.trim();
   const authority = document.getElementById('f-authority').value.trim();
   const pace = document.getElementById('f-pace').value.trim();
   const speed = document.getElementById('f-speed').value.trim();
   const roadmap = document.getElementById('f-roadmap').value;
+  const projectId = getSelectedProjectId();
   if (!title || !purpose) { toast('タイトルと目的は必須です'); return; }
+  if (!projectId) { toast('プロジェクトを選択してください'); return; }
 
   if (editId) {
     const m = getManual(editId);
-    if (m) { Object.assign(m, { title, purpose, authority, operationPace: pace, responseSpeed: speed, taskRoadmap: roadmap }); saveData(); toast('マニュアルを更新しました'); navigate('manual-detail', { id: editId }); }
+    if (m) { Object.assign(m, { title, purpose, authority, operationPace: pace, responseSpeed: speed, taskRoadmap: roadmap, projectId }); saveData(); toast('マニュアルを更新しました'); navigate('manual-detail', { id: editId }); }
   } else {
     const id = data.nextManualId++;
     data.manuals.push({ id, projectId, title, purpose, authority, operationPace: pace, responseSpeed: speed, taskRoadmap: roadmap, createdBy: 0 });
@@ -815,11 +1022,10 @@ function renderTasksForUser() {
   if (tasks.length === 0) { container.innerHTML = `<div class="empty"><p>アサインされたマニュアルがありません</p></div>`; return; }
   let html = '';
   tasks.forEach(t => {
-    const project = getProject(t.manual.projectId);
     html += `<div class="card mb-2" onclick="navigate('manual-detail',{id:${t.manual.id}})" style="cursor:pointer;padding:16px 20px">
       <div class="flex items-center gap-2 mb-2"><span style="font-weight:600;font-size:13px">${escapeHtml(t.manual.title)}</span></div>
       <div class="purpose-box mb-2"><div class="flex items-center gap-2">${icons.target}<p class="text-sm">${escapeHtml(t.manual.purpose)}</p></div></div>
-      <div class="flex items-center gap-3 text-xs" style="color:var(--fg-muted)">${icons.folder} ${escapeHtml(project?.name || '')}
+      <div class="flex items-center gap-3 text-xs" style="color:var(--fg-muted)">${icons.folder} <span class="project-path">${getProjectPathHtml(t.manual.projectId)}</span>
       ${t.manual.operationPace ? `<span class="badge badge-outline">${escapeHtml(t.manual.operationPace)}</span>` : ''}
       ${t.manual.responseSpeed ? `<span class="badge badge-outline">${escapeHtml(t.manual.responseSpeed)}</span>` : ''}
       </div>
@@ -923,7 +1129,7 @@ function renderMemberPage(el) {
     html += `<div class="empty"><p>アサインされたマニュアルがありません</p></div>`;
   } else {
     projMap.forEach(({ project, manuals }) => {
-      html += `<div class="mb-4"><h2 style="font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px">${icons.folder} ${escapeHtml(project.name)}</h2>`;
+      html += `<div class="mb-4"><h2 style="font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px">${icons.folder} <span class="project-path">${getProjectPathHtml(project.id)}</span></h2>`;
       manuals.forEach(m => {
         html += `<div class="card mb-2" onclick="navigate('manual-detail',{id:${m.id}})" style="cursor:pointer;padding:16px 20px">
           <div class="flex items-center gap-2 mb-2">${icons.book}<span style="font-weight:500">${escapeHtml(m.title)}</span></div>
@@ -938,9 +1144,11 @@ function renderMemberPage(el) {
 }
 
 // ── DIALOGS ──
-function showProjectDialog(editProject) {
+function showProjectDialog(editProject, parentId) {
   const isEdit = !!editProject;
-  showModal(isEdit ? 'プロジェクト編集' : '新規プロジェクト',
+  const parentProject = parentId ? getProject(parentId) : null;
+  const dialogTitle = isEdit ? 'プロジェクト編集' : (parentProject ? `サブプロジェクト作成（${escapeHtml(parentProject.name)}）` : '新規プロジェクト');
+  showModal(dialogTitle,
     `<div class="form-group"><label class="label">プロジェクト名</label><input class="input" id="d-proj-name" value="${escapeHtml(editProject?.name || '')}" placeholder="プロジェクト名を入力"></div>
      <div class="form-group"><label class="label">説明（任意）</label><textarea class="textarea" id="d-proj-desc" rows="3" placeholder="プロジェクトの説明">${escapeHtml(editProject?.description || '')}</textarea></div>`,
     [
@@ -953,7 +1161,7 @@ function showProjectDialog(editProject) {
           editProject.name = name; editProject.description = desc;
           toast('プロジェクトを更新しました');
         } else {
-          data.projects.push({ id: data.nextProjectId++, name, description: desc, createdBy: 0 });
+          data.projects.push({ id: data.nextProjectId++, name, description: desc, parentId: parentId || null, createdBy: 0 });
           toast('プロジェクトを作成しました');
         }
         saveData(); o.remove(); render();
